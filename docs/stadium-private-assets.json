@@ -1,0 +1,546 @@
+{
+  "status": "LOCAL_ONLY_NOT_APPROVED_FOR_REDISTRIBUTION",
+  "snapshot": "f323e23f7bbb724fa39ffd8ecc0333615ecea4446fac07e367c28bb0d9009c1e",
+  "entries": [
+    {
+      "path": "assets/environment/car-01-bugatti-editorial-cycles-4k-dev.webp",
+      "sha256": "d12c8cd244e447581b44cc4d91e0629b9f2480d86113b881c06d872df82be3b8",
+      "bytes": 397754
+    },
+    {
+      "path": "assets/environment/car-01-bugatti-editorial-cycles-4k-lossless-dev-thumb.webp",
+      "sha256": "4c2257411cccc0267d00cc45fb134430899f358192f8a274f41b13b144042a7f",
+      "bytes": 37382
+    },
+    {
+      "path": "assets/environment/car-01-bugatti-editorial-cycles-4k-lossless-dev.webp",
+      "sha256": "fe42a826470d90e7b41c2c3bcbe1effd259319e3a27bc9b7b91d5e4921a4472d",
+      "bytes": 2127260
+    },
+    {
+      "path": "assets/environment/car-01-bugatti-studio-cycles-4k-dev.webp",
+      "sha256": "809848bba500692c46bff56034f1f1ef36dab55c529be2ef1c17274a31f8ab35",
+      "bytes": 312572
+    },
+    {
+      "path": "assets/environment/car-01-five-view-cycles-dev.webp",
+      "sha256": "a470ba2133a860ae6651aa37e5c29d1e0c37f75c670dee57272321c9d4245a0c",
+      "bytes": 193188
+    },
+    {
+      "path": "assets/environment/car-02-jesko25-cycles-editorial-4k-lossless-dev-thumb.webp",
+      "sha256": "88ded58571811a9eaf3249fdd3cdf37a5c6c408ec4c683ded065c46971d7a603",
+      "bytes": 43414
+    },
+    {
+      "path": "assets/environment/car-02-jesko25-cycles-editorial-4k-lossless-dev.webp",
+      "sha256": "6dc3ce02ab94969d83ff114f294e0230bec6d0e120c6fc5c96f6d3025d364f75",
+      "bytes": 2978602
+    },
+    {
+      "path": "assets/environment/car-03-paganiutopia-cycles-editorial-4k-lossless-dev-thumb.webp",
+      "sha256": "27e366af1ffce840d1b1b468ea4e11070a9f35e4f56f58ce1362b0cf7b88bb91",
+      "bytes": 32184
+    },
+    {
+      "path": "assets/environment/car-03-paganiutopia-cycles-editorial-4k-lossless-dev.webp",
+      "sha256": "07684442b4b70a0413ef2cca029a1afbb5aac2db284693cc63606cfa78aab437",
+      "bytes": 2140606
+    },
+    {
+      "path": "assets/environment/car-04-laferrari-cycles-editorial-4k-lossless-dev-thumb.webp",
+      "sha256": "318cfd15b4df1e7b0f93652ca3f671d48b7369798faeb0a734527d9c720ee649",
+      "bytes": 38060
+    },
+    {
+      "path": "assets/environment/car-04-laferrari-cycles-editorial-4k-lossless-dev.webp",
+      "sha256": "b25867d13adc3470976494e7d75b0a11e125a883d4e2cf99aa813da3e74e5de9",
+      "bytes": 2437298
+    },
+    {
+      "path": "assets/environment/car-05-mclarenp1-cycles-editorial-4k-lossless-dev-thumb.webp",
+      "sha256": "05848bcec94990e58d889381f4ed90c09a1bb936b90e32b520724a7761cc44e4",
+      "bytes": 32056
+    },
+    {
+      "path": "assets/environment/car-05-mclarenp1-cycles-editorial-4k-lossless-dev.webp",
+      "sha256": "5afd70bbad89695408d3e38055ecdf6c08c2e6204316badcf238365fa8703639",
+      "bytes": 1974342
+    },
+    {
+      "path": "assets/environment/car-06-amg-one-editorial-cycles-4k-dev.webp",
+      "sha256": "e3ff1957c4baac41327e687ceaecdfaecb70499f35f8fb841586471d548a268c",
+      "bytes": 417224
+    },
+    {
+      "path": "assets/environment/car-06-amg-one-editorial-cycles-4k-lossless-dev-thumb.webp",
+      "sha256": "2c6fc1f7c5c17cec21cd75d428807553701c57f76b57756625a5a93586090294",
+      "bytes": 35076
+    },
+    {
+      "path": "assets/environment/car-06-amg-one-editorial-cycles-4k-lossless-dev.webp",
+      "sha256": "2a54299fd205a774c3e71c6e23b3b87a6040938aa02be9f0ad4ced145651df96",
+      "bytes": 2320486
+    },
+    {
+      "path": "assets/environment/car-06-amg-one-studio-cycles-4k-dev.webp",
+      "sha256": "3d03935d34e3c39e0bd1024047d9654dda0834cbaf61079b15f92140da8b172b",
+      "bytes": 334202
+    },
+    {
+      "path": "assets/environment/car-06-amgone-cycles-editorial-4k-lossless-dev-thumb.webp",
+      "sha256": "d2c2343718cff1b52de89422c1a17ec3837b3e3e3e57cd5bac32e95bfb922926",
+      "bytes": 26356
+    },
+    {
+      "path": "assets/environment/car-06-amgone-cycles-editorial-4k-lossless-dev.webp",
+      "sha256": "aab1eb889ed54e536e9107c6e62d025fd412571a51e8e277675679a05f994d83",
+      "bytes": 1814008
+    },
+    {
+      "path": "assets/environment/car-06-five-view-cycles-dev.webp",
+      "sha256": "8a9336e0fa1111bbb27ed75757ebbed302c21c61cd841af99cbfbd6b845f649a",
+      "bytes": 192708
+    },
+    {
+      "path": "assets/environment/car-07-sf90xx-cycles-editorial-4k-lossless-dev-thumb.webp",
+      "sha256": "102b58a3857118d151f23b84cdcae9dcd92d5b1eb6fd25dbda2d32abf58e7c39",
+      "bytes": 30286
+    },
+    {
+      "path": "assets/environment/car-07-sf90xx-cycles-editorial-4k-lossless-dev.webp",
+      "sha256": "3281aafbfc0503574692ae5ed690ee9cec002b8f7a9b79d89fc52bb30d6a5614",
+      "bytes": 2080602
+    },
+    {
+      "path": "assets/environment/car-08-revuelto-cycles-editorial-4k-lossless-dev-thumb.webp",
+      "sha256": "2c160b4b21c9d1ad285aec2eade2071805f6f4645683492f327e417a722c0ccc",
+      "bytes": 38046
+    },
+    {
+      "path": "assets/environment/car-08-revuelto-cycles-editorial-4k-lossless-dev.webp",
+      "sha256": "63cf8fe53ded9808294c6d30685b1e9997bee064b59fb22e44a93bcb213b0f5f",
+      "bytes": 2294306
+    },
+    {
+      "path": "assets/environment/car-09-aventador-cycles-editorial-4k-lossless-dev-thumb.webp",
+      "sha256": "0762a0bad7b506b8787858cd03e05df2c65be959a6d382b1877904d8477d5c45",
+      "bytes": 35036
+    },
+    {
+      "path": "assets/environment/car-09-aventador-cycles-editorial-4k-lossless-dev.webp",
+      "sha256": "373ee4cdd6bf97d5a0025a0bc2dbd391a7da0362de3c888372ff9f212ac2fe07",
+      "bytes": 2537896
+    },
+    {
+      "path": "assets/environment/car-10-porsche918-cycles-editorial-4k-lossless-dev-thumb.webp",
+      "sha256": "f77b921506e79ce50f281b829c73b4ca9cc4cad2298eec0d037102d6a9ddced2",
+      "bytes": 28588
+    },
+    {
+      "path": "assets/environment/car-10-porsche918-cycles-editorial-4k-lossless-dev.webp",
+      "sha256": "029916c327af254be083c7960fd24999d746ef9efb32b97fffe085a75d16299a",
+      "bytes": 2051410
+    },
+    {
+      "path": "assets/environment/car-11-huayra-cycles-editorial-4k-lossless-dev-thumb.webp",
+      "sha256": "492a778d80e4522d4447fe575da8f8278cb83ff958e807fc32496721dcba0a0b",
+      "bytes": 32222
+    },
+    {
+      "path": "assets/environment/car-11-huayra-cycles-editorial-4k-lossless-dev.webp",
+      "sha256": "750a04f3f89dd3e2faa518d341992469a80655a47b2c78dd51ccc783379cd81a",
+      "bytes": 1971570
+    },
+    {
+      "path": "assets/environment/car-12-corvette-cycles-editorial-4k-lossless-dev-thumb.webp",
+      "sha256": "e5a05bdbf568037da64652f1a545d28b754253f487ccb0e39715fc947d4cd3cd",
+      "bytes": 39496
+    },
+    {
+      "path": "assets/environment/car-12-corvette-cycles-editorial-4k-lossless-dev.webp",
+      "sha256": "1cad5414ed5139d27cc9f74077202f4d68afb6b9d60be6c39935055bf5578556",
+      "bytes": 2323628
+    },
+    {
+      "path": "assets/environment/car-13-senna-cycles-editorial-4k-lossless-dev-thumb.webp",
+      "sha256": "8c9e92ecdd8ab506b4c85154b88afcbc915071aa0141d28a4d0e14a48614f9f7",
+      "bytes": 37050
+    },
+    {
+      "path": "assets/environment/car-13-senna-cycles-editorial-4k-lossless-dev.webp",
+      "sha256": "d308fa294ff99d2382a95cf2602bcde48f93e9a1deb052693369059b8e8f495a",
+      "bytes": 2226342
+    },
+    {
+      "path": "assets/environment/car-14-mclaren765lt-cycles-editorial-4k-lossless-dev-thumb.webp",
+      "sha256": "5e5c5d72add4d57a68430e12916dbdf4785d48aefcfdb9a35ab5a68f9f3cf7c6",
+      "bytes": 40034
+    },
+    {
+      "path": "assets/environment/car-14-mclaren765lt-cycles-editorial-4k-lossless-dev.webp",
+      "sha256": "87493d3cd8f2d5ccb4ef7c6faf1387145288c1ab38eda2e86c78c51e71519af1",
+      "bytes": 2362154
+    },
+    {
+      "path": "assets/environment/car-15-porsche911-cycles-editorial-4k-lossless-dev-thumb.webp",
+      "sha256": "36f0698ea4b65902d6971f4dcce74c8c49863b2af1c7cfef0d3740afe892b75b",
+      "bytes": 27184
+    },
+    {
+      "path": "assets/environment/car-15-porsche911-cycles-editorial-4k-lossless-dev.webp",
+      "sha256": "173ad6908db51b6b443d2fbcb2abdee6b64c5465c7729e4a4b7fd1650fa98d14",
+      "bytes": 2527720
+    },
+    {
+      "path": "assets/environment/car-16-valkyrie-cycles-editorial-4k-lossless-dev-thumb.webp",
+      "sha256": "49b183b03c069267e21a7ad0c3e10ff8bbf833210f505085033260f8ffd56574",
+      "bytes": 37516
+    },
+    {
+      "path": "assets/environment/car-16-valkyrie-cycles-editorial-4k-lossless-dev.webp",
+      "sha256": "db85109d477827968367389139bd1b196859a9ed9c44ec5ebf26eb43bcd81d1e",
+      "bytes": 2437950
+    },
+    {
+      "path": "assets/hero/portal-1280-mobile.webp",
+      "sha256": "9d75435c870ff76f97dbe0491751ef429631a8fb6fc2960f006b65f6acb18f6e",
+      "bytes": 78224
+    },
+    {
+      "path": "assets/models/detail/01-bugatti-tourbillon-pbr-pilot.glb",
+      "sha256": "0841d256c919e065bdbc533e38995dba2a86277271d15f5002a2d3e6ce5541a9",
+      "bytes": 5823356
+    },
+    {
+      "path": "assets/models/detail/01-bugatti-tourbillon-photoreal-v2.glb",
+      "sha256": "6d64b6cd63e74cbe1e803c66ba2a3256706a22351ab3f9da00373c3a2d9b6985",
+      "bytes": 5820264
+    },
+    {
+      "path": "assets/models/detail/02-jesko25-fleet-quality.glb",
+      "sha256": "9f599d20b540c98f3605d0806c2d65edcd9aff31b915f8c6867291200f160f3b",
+      "bytes": 6818712
+    },
+    {
+      "path": "assets/models/detail/03-paganiutopia-fleet-quality.glb",
+      "sha256": "df7c3af9b1fea11c1f22a552e1c413644d8f623e1a26b52aa5d7b7bb23ff5b56",
+      "bytes": 4768736
+    },
+    {
+      "path": "assets/models/detail/04-laferrari-fleet-quality.glb",
+      "sha256": "b37869b1394c4ba8b9d6e7b42cbf48096b166b4a2e435a8993d526088489b4a3",
+      "bytes": 2014408
+    },
+    {
+      "path": "assets/models/detail/05-mclarenp1-fleet-quality.glb",
+      "sha256": "fce9f9003ba90e7434a1a2cd199a2b640c03c89d22302f4dcfa22a900c2533a9",
+      "bytes": 2146460
+    },
+    {
+      "path": "assets/models/detail/06-amgone-fleet-quality.glb",
+      "sha256": "f83081defa341969cf38fbd7ce7d69ce387e79b5e838fde85b577489050de0b0",
+      "bytes": 715368
+    },
+    {
+      "path": "assets/models/detail/06-mercedes-amg-one-pbr-pilot.glb",
+      "sha256": "3e4403229dbeb55f1f582817d0c8e5501b8d20506dcd559d908be6237304ffc4",
+      "bytes": 978744
+    },
+    {
+      "path": "assets/models/detail/06-mercedes-amg-one-photoreal-v2.glb",
+      "sha256": "2406602ecfcfacf8bc396d2b4a7d4f977b4b8643dcd644465738ed81beb404b1",
+      "bytes": 982824
+    },
+    {
+      "path": "assets/models/detail/07-sf90xx-fleet-quality.glb",
+      "sha256": "e50b7d881fa397772a87162b2d59c6165e8d0efd825197c415edd34f99178a6a",
+      "bytes": 4690376
+    },
+    {
+      "path": "assets/models/detail/08-revuelto-fleet-quality.glb",
+      "sha256": "ea11468c988052b257cbe4a59c35cb61ed351135b9df88ffcfb44141257c248e",
+      "bytes": 5770888
+    },
+    {
+      "path": "assets/models/detail/09-aventador-fleet-quality.glb",
+      "sha256": "8353be667f7362c765458d0fcc5a3b5af62db49400ee7b4a634366dbaa5e138f",
+      "bytes": 4005744
+    },
+    {
+      "path": "assets/models/detail/10-porsche918-fleet-quality.glb",
+      "sha256": "f72ea8af59df626fd785bf907ee576fa6ed800f24d7228e4826482bde919ca7a",
+      "bytes": 3362216
+    },
+    {
+      "path": "assets/models/detail/11-huayra-fleet-quality.glb",
+      "sha256": "da1d419e39afb9f1fd8e8eeaebba4ce7001e009e5e2a91f6132544fab809e1d5",
+      "bytes": 3029644
+    },
+    {
+      "path": "assets/models/detail/12-corvette-fleet-quality.glb",
+      "sha256": "8ad821952dcfc1303b0ce23fc9d91955834b780837103c790809c4319fd9d91c",
+      "bytes": 2526488
+    },
+    {
+      "path": "assets/models/detail/13-senna-fleet-quality.glb",
+      "sha256": "c82bdb2b2f4595fdd05ce6facd1c3f9d6e1e203b47df039e2d73e8fa556cdd01",
+      "bytes": 3452640
+    },
+    {
+      "path": "assets/models/detail/14-mclaren765lt-fleet-quality.glb",
+      "sha256": "b2cd1d118d7f70db3c708684624dcdd2d9c13896270b82d7a35899691064a8ac",
+      "bytes": 6826276
+    },
+    {
+      "path": "assets/models/detail/15-porsche911-fleet-quality.glb",
+      "sha256": "d96922788f52f7f015897579d3664782f7257c2a8aee471d76f27fc7265c5b4b",
+      "bytes": 6238804
+    },
+    {
+      "path": "assets/models/detail/16-valkyrie-fleet-quality.glb",
+      "sha256": "d7882854568ad2487f85ac460e3fe6d00aafb032a43d91f395daf379d9f53df9",
+      "bytes": 5717452
+    },
+    {
+      "path": "assets/models/gallery/2014_ferrari_laferrari.glb",
+      "sha256": "d359aff1d8469e675cd8e740b52c6eac1fb44d9a5bd4c01a022dd6fdb5f242c8",
+      "bytes": 790928
+    },
+    {
+      "path": "assets/models/gallery/2023_ferrari_sf90_xx_stradale.glb",
+      "sha256": "107ebf223bcb3ac15d7027a10ff5145880178eea1060cec933fe9013cd4a5e51",
+      "bytes": 921620
+    },
+    {
+      "path": "assets/models/gallery/2024_lamborghini_revuelto.glb",
+      "sha256": "de28d6adef53e73bbe59d31cab49fda830f5661bc27d0d9867ba21c54a53a10e",
+      "bytes": 1059712
+    },
+    {
+      "path": "assets/models/gallery/2025_koenigsegg_jesko_attack_7376.glb",
+      "sha256": "6e68d81abb48f3e9b09a4b77ae534fd397a461746ed22326fe6ba90304613a6f",
+      "bytes": 1100068
+    },
+    {
+      "path": "assets/models/gallery/aston_martin_valkyrie.glb",
+      "sha256": "fdf757ac9fca6c5e92b383229314a6b359899739baa38da08633b2d5c7c42b79",
+      "bytes": 1070520
+    },
+    {
+      "path": "assets/models/gallery/bugatti_tourbillon_2024.glb",
+      "sha256": "cc55226f973f0c3a608484b91796d5909eb62efb35d7fc12a4dba63c0181750e",
+      "bytes": 1030728
+    },
+    {
+      "path": "assets/models/gallery/corvette_stingray.glb",
+      "sha256": "bc98e0ee28f0788ebf6a2321359fccd742a299ad2892beaec6db5994cee56bb5",
+      "bytes": 531892
+    },
+    {
+      "path": "assets/models/gallery/lamborghini_aventador.glb",
+      "sha256": "089e6b1e0a864716b78f58403a33a2b6f3256777574686496920bedf56784ad4",
+      "bytes": 223344
+    },
+    {
+      "path": "assets/models/gallery/mclaren-765lt___with_windows__v2.glb",
+      "sha256": "37349b218a17f50739a69a5ad2e1bb0a3bb364f5c18bf0662d0ad49cd51caca6",
+      "bytes": 2007716
+    },
+    {
+      "path": "assets/models/gallery/mclaren_p1.glb",
+      "sha256": "3387276880f6458a8fe0894e5ae66c749f0db303bdd2840fff6b0d84b8fff334",
+      "bytes": 365044
+    },
+    {
+      "path": "assets/models/gallery/mclaren_senna_free.glb",
+      "sha256": "2ea970bd74d5d3737f2f334e5ab605701e7c2631509a0e0afc26e277c75ff3eb",
+      "bytes": 697952
+    },
+    {
+      "path": "assets/models/gallery/mercedes-amg_project-one.glb",
+      "sha256": "cf28b9261f9a25e433a60aaed371078cf65328b3d0ae8bfb0666530947ad3529",
+      "bytes": 338892
+    },
+    {
+      "path": "assets/models/gallery/overview-2014_ferrari_laferrari.glb",
+      "sha256": "3805457f774c76f4ec3fae13c3d4a179bb40f7c9b1f1652b9dafdb8159fd8405",
+      "bytes": 304736
+    },
+    {
+      "path": "assets/models/gallery/overview-2023_ferrari_sf90_xx_stradale.glb",
+      "sha256": "4a16211cabfb8c6a54add8f87efac2b816a8361a97a2050ac0e99c6050400967",
+      "bytes": 292232
+    },
+    {
+      "path": "assets/models/gallery/overview-2024_lamborghini_revuelto.glb",
+      "sha256": "d062aca096ac797c477f77b0b2f244cf7e2e698c2c5667ffb2f43a322f56c97f",
+      "bytes": 387620
+    },
+    {
+      "path": "assets/models/gallery/overview-2025_koenigsegg_jesko_attack_7376.glb",
+      "sha256": "f8645cf2404b3dfefe40bee3b0cf9941a2cc43d6f2c91e2893df5b0937b81c60",
+      "bytes": 322096
+    },
+    {
+      "path": "assets/models/gallery/overview-aston_martin_valkyrie.glb",
+      "sha256": "9fc1667c8b8d8a9041c47dee02503f12a90d7f65e527b06783fb964a6e3cafec",
+      "bytes": 277612
+    },
+    {
+      "path": "assets/models/gallery/overview-bugatti_tourbillon_2024.glb",
+      "sha256": "ec1646b72d21046453cbb7d3cfe69b685ac54e11a339f890eb2835cef97feea9",
+      "bytes": 425168
+    },
+    {
+      "path": "assets/models/gallery/overview-corvette_stingray.glb",
+      "sha256": "2d62c5ba99dc1421118e3d85c4788483da1110bae9cf09938a828e60c244a77e",
+      "bytes": 402600
+    },
+    {
+      "path": "assets/models/gallery/overview-lamborghini_aventador.glb",
+      "sha256": "81606fc019b2a96e8f392f485e9a0e5ad89b6b3cd7443c4c38c3d3c25257633e",
+      "bytes": 104772
+    },
+    {
+      "path": "assets/models/gallery/overview-mclaren-765lt___with_windows__v2.glb",
+      "sha256": "0fe6f0bc8387557e6d0b51b126aa437dbf3ba1f0f5556d2f6ee832fe7ed452b9",
+      "bytes": 1980468
+    },
+    {
+      "path": "assets/models/gallery/overview-mclaren_p1.glb",
+      "sha256": "d30ad04dcb6f3f6954910416e4dcfef21bbbea8fb3fe3d985c2546eb3550d4fd",
+      "bytes": 200216
+    },
+    {
+      "path": "assets/models/gallery/overview-mclaren_senna_free.glb",
+      "sha256": "6f6c8edc248ec959f42e19b0598d5b6f6bac8d59060f19ed3eae9a483a8d3890",
+      "bytes": 555856
+    },
+    {
+      "path": "assets/models/gallery/overview-mercedes-amg_project-one.glb",
+      "sha256": "0bf2a43b98e63ef50e78d8076d02d20d9730272052a851de17731e479319a644",
+      "bytes": 141436
+    },
+    {
+      "path": "assets/models/gallery/overview-pagani_huayra_free.glb",
+      "sha256": "8faa92528e7948f3709b8827b4bbc8151012e68c63e4ab386a96732f57f2141f",
+      "bytes": 649716
+    },
+    {
+      "path": "assets/models/gallery/overview-pagani_utopia_2023.glb",
+      "sha256": "5985cfa423cde4b5f997eaa110bdbb1af7986d01597dc51d05cb6f415967006f",
+      "bytes": 638748
+    },
+    {
+      "path": "assets/models/gallery/overview-porsche_911_with_interior.glb",
+      "sha256": "17e70b218fbfb193ceeeaffc66a47eef86df00ca7f800ad6159b0b433fefcddd",
+      "bytes": 314736
+    },
+    {
+      "path": "assets/models/gallery/overview-porsche_918_spyder_2015.glb",
+      "sha256": "220cd1ca0d66b3f4998f0eb5d0e2177e8a7627705cfde03e4a94d21c64427218",
+      "bytes": 268952
+    },
+    {
+      "path": "assets/models/gallery/pagani_huayra_free.glb",
+      "sha256": "126439fb36625c12d5b8d118eea124b1c38d6a3b092782e3fa7fd56dc9125e37",
+      "bytes": 776944
+    },
+    {
+      "path": "assets/models/gallery/pagani_utopia_2023.glb",
+      "sha256": "b38a5c6e1ccb366362b9f18ab3c2cb571c068960b6cf073727351634034fc91d",
+      "bytes": 1226364
+    },
+    {
+      "path": "assets/models/gallery/porsche_911_with_interior.glb",
+      "sha256": "2f7f943d66f978b0f59086a2ef5ed94a7238e3b2d8b54cb3d81e4bb49d09d8bf",
+      "bytes": 1281796
+    },
+    {
+      "path": "assets/models/gallery/porsche_918_spyder_2015.glb",
+      "sha256": "b32177b99c866dbe8d12e772b4918acde96ed51a447387b9067586e29801f487",
+      "bytes": 794772
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-01-tourbillon24.glb",
+      "sha256": "63f5ce95b25c70ea55e2d297d7eaf09a2ee2f497c62ef5daec11e95526566348",
+      "bytes": 1011212
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-02-jesko25.glb",
+      "sha256": "b6006ea94859cc2f4b17c80d8c11f3cbfccd4f3e7c26c38cb9c3f5533d71baa1",
+      "bytes": 1072136
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-03-paganiutopia.glb",
+      "sha256": "1e00041987d994f44925671648bbde2fdbd5dd7e9fed4ed924938a563b40d718",
+      "bytes": 1198012
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-04-laferrari.glb",
+      "sha256": "3c629b86a82e3275e989db38411e4b7299e7f790fa5fbdbab834a3ad1df3e60e",
+      "bytes": 764120
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-05-mclarenp1.glb",
+      "sha256": "d7ba00ee6d0d994423edff7e0a6ee74205c325347128702dc054b8632be549f2",
+      "bytes": 364964
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-06-amgone.glb",
+      "sha256": "3f47f96babcc63b1d91e1c6282f903aa43bc679beb339b353c4949a80f342e46",
+      "bytes": 336164
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-07-sf90xx.glb",
+      "sha256": "7721a1684fb5d95a92942de658a0538323da6848791e31e0c70e7b4b0c65b2f5",
+      "bytes": 909620
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-08-revuelto.glb",
+      "sha256": "2519437abd262da4d562721c8b2654dbe45133383176b2e6290f8fd25c0b9624",
+      "bytes": 1026776
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-09-aventador.glb",
+      "sha256": "7493e5fb4a707ea88e7dc2dc63280fe945de4348d5df535f655414dc8d7a4f5c",
+      "bytes": 222592
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-10-porsche918.glb",
+      "sha256": "eac54440943e79ea2b967a05dc432dca14b3d85003e74c7539f9c8c35a184773",
+      "bytes": 779520
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-11-huayra.glb",
+      "sha256": "6414ea4f5a8e9f16a7a156d9e036f138a47f6d280aaef91bde2cd99afdaef83b",
+      "bytes": 776840
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-12-corvette.glb",
+      "sha256": "18dc6fdbb7c84bc4ee9ec7445ceca3265c1223ecb0e1ff76a18830dadf56a425",
+      "bytes": 530436
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-13-senna.glb",
+      "sha256": "3a5abad5fbfc9e60fa04a7ca4cfc6afdf142870e1819ca3f9744d2ef2c6b5d1c",
+      "bytes": 698100
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-14-mclaren765lt.glb",
+      "sha256": "1f5322882b345e772fa789fe5f3661d69ce5711ea79186211bb9ccf5c9345f4d",
+      "bytes": 2007760
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-15-porsche911.glb",
+      "sha256": "da3e8a4f24ae2ee4c55da6c8e40842b01facb89e1e2ea2f800e8ccdc3859a206",
+      "bytes": 1225256
+    },
+    {
+      "path": "assets/models/mobile-detail/mobile-16-valkyrie.glb",
+      "sha256": "8d0337d7cfe2dd1bafb24ccb66f3f500749cc0be12ecaccecffb1e96b76b9956",
+      "bytes": 1012440
+    }
+  ]
+}

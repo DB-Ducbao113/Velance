@@ -11,15 +11,17 @@ let lenis = null;
 let active = [];
 let observers = [];
 let fallbackScroll = null;
+let showroomCleanup = null;
 let initialized = false;
 let scrollTicker = null;
-const motionStage = { engine: 'native-fallback', images:0, reveals:0, interactive:0, lenis:false, reduced:lowMotion.matches };
+const motionStage = { engine: 'native-fallback', images:0, reveals:0, showroomScroll:0, interactive:0, lenis:false, reduced:lowMotion.matches };
 window.__VELANCE_MOTION_QA__=motionStage;
 
 function clearSections() {
   for (const t of active) t.kill?.(); active=[];
   for (const obs of observers) obs.disconnect(); observers=[];
   if(fallbackScroll){window.removeEventListener('scroll',fallbackScroll);window.removeEventListener('resize',fallbackScroll);fallbackScroll=null;}
+  showroomCleanup?.();showroomCleanup=null;
 }
 function reduce(){ return lowMotion.matches; }
 function setupLenis() {
@@ -146,8 +148,52 @@ function setupMicroInteractions() {
   });
   motionStage.interactive=1;
 }
+function setupShowroomScroll(){
+  const shell=document.getElementById('showroomScroll');
+  const showroom=document.getElementById('showroom');
+  const stage=document.getElementById('carStage');
+  if(!shell||!showroom||!stage)return;
+  const apply=value=>{
+    const p=reduce()?0:clamp(value);
+    motionStage.showroomScroll=p;
+    window.__VELANCE_SHOWROOM_SCROLL__=p;
+    shell.style.setProperty('--showroom-scroll',p.toFixed(4));
+    showroom.style.setProperty('--showroom-scroll',p.toFixed(4));
+    showroom.style.setProperty('--showroom-scan-x',(7+86*p).toFixed(2)+'%');
+    showroom.style.setProperty('--showroom-effect-opacity',(Math.sin(Math.PI*p)*.56).toFixed(3));
+    stage.dispatchEvent(new CustomEvent('velance:showroom-scroll',{detail:p}));
+  };
+  apply(0);
+  if(reduce())return;
+  const ST=window.ScrollTrigger;
+  if(ST&&motionStage.engine.startsWith('GSAP')){
+    const trigger=ST.create({
+      trigger:shell,start:'top top',end:'bottom bottom',scrub:.38,invalidateOnRefresh:true,
+      onUpdate:self=>apply(self.progress),onLeave:()=>apply(1),onLeaveBack:()=>apply(0)
+    });
+    active.push(trigger);
+    return;
+  }
+  let raf=0;
+  const update=()=>{
+    raf=0;
+    const r=shell.getBoundingClientRect();
+    const travel=Math.max(1,shell.offsetHeight-innerHeight);
+    apply(-r.top/travel);
+  };
+  const onScroll=()=>{if(!raf)raf=requestAnimationFrame(update);};
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
+  showroomCleanup=()=>{
+    window.removeEventListener('scroll',onScroll);
+    window.removeEventListener('resize',onScroll);
+    if(raf)cancelAnimationFrame(raf);
+  };
+  update();
+}
 export function refreshVelanceMotion() {
   clearSections();initializeMotion();
+  setupShowroomScroll();
   const review=document.getElementById('review');
   if(!review || review.hidden){motionStage.images=0;motionStage.reveals=0;return;}
   const sections=Array.from(review.querySelectorAll('.shot-section'));

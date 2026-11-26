@@ -1,0 +1,3 @@
+Concrete 025 — ambientCG, CC0 1.0. https://ambientcg.com/view?id=Concrete025
+Source: https://ambientcg.com/get?file=Concrete025_2K-JPG.zip
+Converted to local WebP tiers: 1024 color/normal, 512 roughness and mobile color. No external request at runtime.

@@ -1,0 +1,304 @@
+/* VÉLANCE Studio Tone — neutral luxury, high local contrast, restrained warmth. */
+:root{
+  --night:#050607;
+  --dark:#0a0d0f;
+  --champagne:#c7aa78;
+  --cream:#f3f5f6;
+  --muted:#9aa2a8;
+  --ivory:#edf0f2;
+  --titanium:#d9dfe3;
+  --titanium-dim:#8e989f;
+  --graphite:#151a1e;
+}
+html{background:#050607;text-rendering:geometricPrecision}
+body{background:#050607;color:var(--cream)}
+.grain{opacity:.022;mix-blend-mode:soft-light}
+
+/* The stadium stays pinned as six distinct curatorial chapters move past. */
+.showroom-scroll-shell{
+  --showroom-scroll:0;
+  position:relative;
+  height:570svh;
+  background:#040506;
+}
+.showroom-scroll-shell>.showroom{
+  position:sticky;
+  top:0;
+  height:100svh;
+  min-height:760px;
+  max-height:none;
+}
+.showroom-scroll-shell>.showroom::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:10;
+  pointer-events:none;
+  opacity:var(--showroom-effect-opacity,0);
+  background:
+    radial-gradient(ellipse 20% 78% at var(--showroom-scan-x,7%) 51%,rgba(224,235,240,.13),rgba(197,214,223,.045) 38%,transparent 72%),
+    linear-gradient(180deg,transparent 24%,rgba(224,235,240,.025) 51%,transparent 74%);
+  mix-blend-mode:screen;
+}
+.showroom-scroll-shell>.showroom.is-selected::before,
+.showroom-scroll-shell>.showroom.reveal-selected::before{opacity:0}
+.showroom-scroll-shell .home-controls{
+  opacity:calc(1 - var(--showroom-scroll)*.60);
+  transform:translateY(calc(var(--showroom-scroll)*14px));
+}
+.showroom-scroll-shell .room-topline,
+.showroom-scroll-shell .interaction-hint{
+  opacity:calc(1 - var(--showroom-scroll)*.82);
+}
+.showroom-scroll-shell .overview-picker{
+  opacity:calc(1 - var(--showroom-scroll)*.48);
+  transition:opacity .18s ease;
+}
+
+@media(max-width:620px){
+  .showroom-scroll-shell{height:530svh}
+  .showroom-scroll-shell>.showroom{min-height:750px}
+  .showroom-scroll-shell>.showroom::before{
+    background:radial-gradient(ellipse 42% 70% at var(--showroom-scan-x,7%) 52%,rgba(224,235,240,.10),transparent 72%);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .showroom-scroll-shell{height:100svh}
+  .showroom-scroll-shell>.showroom::before{display:none}
+}
+
+/* Portal / landing: remove the old copper cast and make the first frame read
+   like polished black metal under a neutral studio key. */
+.gate.gate--portal{background:#030405;color:#f5f7f8}
+.portal-image{filter:saturate(.60) contrast(1.20) brightness(1.08)}
+.portal-vignette{
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.22),transparent 26%,transparent 72%,rgba(0,0,0,.57) 100%),
+    radial-gradient(ellipse 74% 65% at 50% 50%,transparent 49%,rgba(0,0,0,.24) 100%);
+}
+.gate-hero-type{
+  background:linear-gradient(178deg,#ffffff 3%,#e5e9ec 41%,#aeb7bd 74%,#f5f7f8 100%);
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 9px 28px #000c);
+}
+.gate-model{color:#dfe4e7}
+.gate-model::before,.gate-model::after{background:linear-gradient(90deg,transparent,#aeb8be)}
+.gate--portal .gate-cta{
+  color:#f5f7f8;background:rgba(7,9,10,.88);
+  border-color:#8e989f;
+  box-shadow:0 14px 44px #0008,inset 0 1px 0 #ffffff12;
+}
+.gate--portal .gate-cta:hover{
+  background:#11161a;border-color:#d8dfe3;
+  box-shadow:0 18px 52px #000b,0 0 22px #dce4e814;
+}
+.gate--portal .gate-cta:focus-visible{outline-color:#e7ecef}
+
+/* Global chrome. */
+.topbar{
+  border-bottom-color:#dfe7eb16;
+  background:linear-gradient(180deg,rgba(3,5,6,.78),rgba(3,5,6,.20),transparent);
+}
+.identity strong{color:#f5f7f8;text-shadow:0 1px 18px #000}
+#brandLink:focus-visible{
+  outline:none;
+  box-shadow:0 2px 0 #c7aa78;
+}
+.wordmark{
+  background:linear-gradient(178deg,#f7f9fa 0%,#dde4e8 33%,#8f9ba3 58%,#eef2f4 82%,#a8b3ba 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 3px 16px #0009);
+}
+.identity span,.edition{color:#9ea7ad}
+.topnav a{color:#8f989e}
+.topnav a:hover,.topnav a.current{color:#f4f6f7}
+.topnav a.current:after{background:#c6cfd4}
+
+.showroom{background:#040506}
+.garage{
+  background:radial-gradient(ellipse 67% 58% at 50% 53%,#20262a 0%,#0d1114 52%,#040506 100%);
+}
+.garage:after{background:linear-gradient(180deg,rgba(1,2,3,.24),transparent 18%,transparent 70%,rgba(1,2,3,.76))}
+.garage-light-ring{
+  border-color:#dce4e899;
+  box-shadow:0 0 16px #e8eef124,0 0 64px #dce5ea12,inset 0 0 22px #ffffff0d;
+}
+.hero-copy .eyebrow,.home-index .eyebrow{color:#c2cbd0}
+.hero-copy h1{color:#f6f7f8;text-shadow:0 14px 38px #000c}
+.hero-copy h1 em,.home-index em{color:#c7aa78}
+.hero-copy p{color:#b7c0c5}
+.room-topline{color:#aab3b9}
+.indicator{background:#dce4e8;box-shadow:0 0 15px #dce4e8}
+
+.home-navigation{
+  border-color:#dbe3e82e;
+  background:linear-gradient(180deg,rgba(13,17,20,.88),rgba(5,7,8,.94));
+  box-shadow:0 24px 68px #000a,inset 0 1px 0 #ffffff0c;
+}
+.home-navigation button{color:#dce2e5}
+.home-navigation #prevCar{border-right-color:#dce4e824}
+.home-navigation #nextCar{border-left-color:#dce4e824}
+.home-navigation button:hover{background:#e5ebef12;color:#fff}
+.home-navigation .primary-button,.primary-button{
+  background:linear-gradient(180deg,#edf1f3,#cbd3d8)!important;
+  border-color:#e3e8eb!important;color:#111416!important;
+}
+.home-navigation .primary-button:hover,.primary-button:hover{
+  background:linear-gradient(180deg,#ffffff,#dce2e6)!important;
+}
+.viewtool{border-bottom-color:#dce4e830;color:#aeb7bd}
+.viewtool + .viewtool{border-left-color:#dce4e81f}
+.viewtool:hover,.viewtool[aria-pressed=true]{color:#f7f8f9;border-bottom-color:#dce4e8aa}
+.viewtool span,.viewtool[aria-pressed=true] span{color:#dce4e8}
+.interaction-hint,.garage-bottomline,.stage-readout{color:#838d93}
+.bay-label:focus-visible{outline-color:#e2e8eb}
+.loader-track i{background:#dbe2e6}
+.paint-swatch:focus-visible{outline-color:#e1e7ea}
+.paint-swatch.is-active{box-shadow:0 0 0 2px #080b0d,0 0 0 3px #dce4e8}
+.notice{background:#13181c;color:#e9eef0;border-color:#d7e0e43b;box-shadow:0 18px 55px #000b}
+
+/* Overview labels become instrument-like, not decorative plaques. */
+.car-stage.is-overview .bay-label:not(.is-off){
+  border-color:#cbd5da55;background:rgba(9,12,14,.90);
+  box-shadow:0 7px 24px #0007;
+}
+.car-stage.is-overview .bay-label .bay-label-no{color:#e4e9ec}
+.car-stage.is-overview .bay-label strong{
+  background:#0b0e10;border-color:#78838a;color:#f1f4f5;
+  box-shadow:0 12px 34px #000a;
+}
+.car-stage.is-overview .bay-label:is(:hover,:focus-visible,.is-hover,.is-picked){
+  background:#e8edef;border-color:#f2f5f6;
+}
+.car-stage.is-overview .bay-label:is(:hover,:focus-visible,.is-hover,.is-picked) .bay-label-no{color:#0b0e10}
+.overview-picker select,.overview-picker button{
+  border-color:#6f7a81!important;background:#0b0e10!important;color:#eef2f4!important;
+}
+.overview-picker button{background:#dfe5e8!important;color:#101315!important}
+
+/* Overview typography belongs to the same titanium system as the architecture.
+   Champagne stays reserved for the crest and deliberate focus states. */
+.overview-title .eyebrow{color:#aeb8be}
+.overview-title h2{color:#f2f5f6;text-shadow:0 10px 32px #000b}
+.overview-title h2 em{color:#d8e0e4}
+.overview-sub{color:#9aa5ac}
+.overview-rule{background:linear-gradient(90deg,transparent,#77838a,transparent)}
+.overview-rule::after{background:linear-gradient(90deg,transparent,#e9eef0,transparent)}
+.car-stage.is-overview .bay-label:not(.is-off){
+  border-color:#7e899055;
+  background:rgba(7,10,12,.78);
+}
+.car-stage.is-overview .bay-label .bay-label-no{color:#d7dfe3}
+.car-stage.is-overview .bay-label:is(:hover,:focus-visible,.is-hover,.is-picked){
+  background:#e7ecef;border-color:#f2f5f6;
+}
+@media(min-width:621px){
+  .car-stage.is-overview .bay-label:not(.is-off){
+    width:22px;height:22px;min-width:22px;min-height:22px;
+    padding:0;border-radius:50%;
+    border:1px solid #7f8b9252;
+    background:rgba(5,8,10,.46);
+    box-shadow:0 5px 18px #0005;
+    opacity:.62;
+    transition:opacity .22s ease,transform .22s ease,background .22s ease,border-color .22s ease;
+  }
+  .car-stage.is-overview .bay-label .bay-label-no{font-size:8px;letter-spacing:.02em}
+  .car-stage.is-overview .bay-label:is(:hover,:focus-visible,.is-hover,.is-picked){
+    transform:translate(-50%,-50%) scale(1.14);
+    opacity:1;
+    background:#e7ecef;
+    border-color:#f5f7f8;
+  }
+  .car-stage.is-overview .bay-label:is(:hover,:focus-visible) strong{
+    bottom:calc(100% + 9px);
+    background:rgba(6,9,11,.94);
+    border-color:#6f7b82;
+  }
+}
+
+/* Procession HUD: thin neutral white with one champagne ownership accent. */
+.drive-status{
+  background:rgba(5,8,10,.90);
+  border-left-color:#c7aa78;
+  color:#f4f6f7;
+  box-shadow:0 18px 52px #0009,inset 0 1px 0 #ffffff0d;
+}
+.drive-status span{color:#aeb8be}
+.drive-status i{background:linear-gradient(90deg,#c7aa78,#e8edef)}
+
+/* Selected machine: crisp dark-glass UI, neutral copy, less brown haze. */
+.selected-view{background:transparent}
+.selected-left{
+  border-color:#dbe3e82b;
+  background:radial-gradient(ellipse at 48% 44%,#cbd6dc16,#07090b05 64%);
+  box-shadow:inset 0 1px 0 #ffffff08;
+}
+.selected-right{
+  background:linear-gradient(155deg,rgba(9,12,14,.82),rgba(4,6,7,.94));
+  border-color:#dbe3e82d;
+  box-shadow:0 24px 80px #0007,inset 0 1px 0 #ffffff08;
+}
+.selected-kicker,.selected-headline p,.selected-metadata,.selected-spec span,.model-drag-hint{color:#9ca6ac}
+.selected-headline>.eyebrow{color:#c7aa78}
+.selected-headline h2{color:#f7f8f9;text-shadow:0 10px 32px #0008}
+.selected-metadata{border-bottom-color:#dfe6ea1c}
+.selected-spec{border-top-color:#dfe7eb36}
+.selected-spec strong{color:#eef2f4}
+.outline-button{
+  border-color:#cbd5da55;color:#e9edef;background:#07090b66;
+}
+.outline-button:hover{background:#e2e8eb12;border-color:#e4e9ec88}
+.selected-floor{background:linear-gradient(180deg,#d9e0e508,#04060735)}
+.selected-parking-outline{border-color:#cbd5da35}
+.selected-model-status{color:#bac4c9}
+.selected-view .paint-swatch.is-active::after{box-shadow:0 0 0 2px #080b0d,0 0 0 3px #dce4e8}
+.selected-zoom-controls .auto-orbit[aria-pressed=true]{background:#dce3e7;color:#0e1113;border-color:#f1f4f5}
+.studio-curtain{background:#040506}
+
+/* Selection cinema: neutral beam; champagne survives only in the car name. */
+.selection-cinema::before{
+  background:radial-gradient(ellipse 49% 56% at 53% 53%,transparent 18%,rgba(2,4,5,.25) 70%,rgba(1,2,3,.72) 100%);
+}
+.selection-cinema-matte{background:#020304}
+.selection-cinema-beam{
+  background:linear-gradient(90deg,transparent,#e4ebef08 22%,#eef3f533 49%,#e4ebef08 78%,transparent);
+}
+.selection-cinema-eyebrow,.selection-cinema-tag,.selection-cinema-counter{color:#aeb8be}
+.selection-cinema-eyebrow{color:#dbe2e6}
+.selection-cinema-eyebrow i{color:#c7aa78}
+.selection-cinema-title strong{color:#f6f8f9}
+.selection-cinema-title em{color:#c7aa78}
+.selection-cinema-underline{background:linear-gradient(90deg,#dce4e8,#dce4e819)}
+.selection-cinema-counter{border-top-color:#dce4e850}
+.selection-cinema-counter span:last-child{color:#f0f3f5}
+.cancel-approach{border-color:#cbd5da55;background:#050709d9;color:#e9eef0}
+
+/* Editorial/archive dark surfaces follow the same neutral system. */
+.review-intro,.final-board{background:#080b0d;color:#f1f4f5}
+.review-intro .eyebrow,.board-topline,.board-heading .eyebrow{color:#b7c1c7}
+.review-intro h2 em,.board-heading h2 em{color:#c7aa78}
+.review-intro p,.board-heading>p,.board-closing{color:#9aa4aa}
+.final-board:before{background:radial-gradient(ellipse 50% 38% at 68% 24%,#dbe4e808,transparent)}
+
+.final-board .board-topline{color:#aeb8be}
+.final-board .board-heading h2{color:#edf1f3}
+.archive-tile{border-color:#d9e1e62b;background:#0d1114;color:#eef2f4}
+.archive-tile:focus-visible{outline-color:#e7ecef}
+.archive-expand{background:#060809d9;border-color:#d7dfe43a}
+.final-board .board-item>figcaption{color:#dfe5e8}
+.archive-credit{color:#929da3}
+.archive-viewer,.archive-viewer::backdrop{background:#040607;color:#f2f5f6}
+.viewer-toolbar,.viewer-footer{color:#cbd4d9}
+.archive-viewer button{background:#0d1114;color:#e8edef;border-color:#d4dde348}
+.archive-collections button{color:#dfe5e8;border-color:#d4dde348}
+.archive-collections button[aria-pressed=true]{background:#e5eaed;color:#0a0d0f;border-color:#eef2f4}
+
+@media(max-width:620px){
+  .grain{opacity:.014}
+  .portal-image{filter:saturate(.64) contrast(1.14) brightness(1.04)}
+}
+
+/* The native WebKit tier avoids live backdrop sampling over the 3D canvas. */
+body:has(.is-webkit-smooth) .grain {display:none;}
+body:has(.is-webkit-smooth) :is(.home-navigation,.selected-right,.selected-back,.selected-zoom-controls button,.overview-picker,.garage-loader) {backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}

@@ -3,7 +3,7 @@ name: VELANCE local-only validation (no deployment)
 # No pull_request_target, no write token, no secrets, no publishing.
 on:
   push:
-    branches: [main, frontend, feat/webgpu-carpaint]
+    branches: [main, frontend, feat/webgpu-carpaint, perf/entrance-preload]
   pull_request:
   workflow_dispatch:
     inputs:

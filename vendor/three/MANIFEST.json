@@ -3,8 +3,8 @@
  "version": "0.187.0",
  "integrity": "sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==",
  "total": {
-  "bytes": 1948031,
-  "gzip": 648247
+  "bytes": 1954501,
+  "gzip": 650221
  },
  "files": {
   "three.core.js": {
@@ -86,6 +86,11 @@
    "bytes": 1052,
    "gzip": 467,
    "sha256": "d46dc565a8dec032e058093162ff359a80d9575f1df18d3e4f8c0d504e1b675b"
+  },
+  "addons/geometries/RoundedBoxGeometry.js": {
+   "bytes": 6470,
+   "gzip": 1974,
+   "sha256": "c5feab96123858ed8823c889b238dc8734adab7e760e3cfd21e7f3f2f3e348e3"
   }
  }
 }

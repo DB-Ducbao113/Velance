@@ -1,0 +1,45 @@
+/* Architectural caption rather than a floating application card. The full
+   camera view remains unobstructed; navigation is intentionally understated. */
+.exhibition-story{
+  position:absolute;left:clamp(18px,4vw,64px);bottom:clamp(140px,17vh,195px);
+  z-index:7;max-width:min(400px,40vw);padding:0 0 0 18px;
+  border-left:1px solid rgba(217,189,149,.68);
+  text-shadow:0 2px 14px #030709,0 1px 3px #030709;
+  color:#f3eadb;pointer-events:none;
+  transition:opacity .4s ease,visibility .4s ease;
+}
+.exhibition-story__eyebrow{display:block;font:600 10px/1.4 var(--mono,monospace);
+  letter-spacing:.20em;text-transform:uppercase;color:#d1b58a;}
+.exhibition-story h3{font:400 clamp(22px,2.2vw,36px)/1.12 var(--serif,Georgia,serif);margin:13px 0 9px;letter-spacing:-.02em;}
+.exhibition-story p{font:400 12px/1.5 var(--sans,Arial,sans-serif);color:#d0d7d8;max-width:315px;margin:0;}
+.exhibition-story__nav{display:flex;align-items:center;gap:5px;margin-top:18px;pointer-events:auto}
+.exhibition-story__nav button{
+  appearance:none;cursor:pointer;min-width:36px;min-height:37px;
+  padding:5px 9px;border:1px solid rgba(202,180,150,.33);background:rgba(9,15,18,.84);
+  color:#dbd5ca;font:600 10px var(--mono,monospace);letter-spacing:.03em;
+}
+.exhibition-story__nav button[aria-current="step"]{background:#d7c19e;color:#12171a;border-color:#d7c19e}
+.exhibition-story__nav button:focus-visible{outline:2px solid #fff5dd;outline-offset:2px}
+.car-stage[data-exhibition-chapter="1"] .overview-title,
+.car-stage[data-exhibition-chapter="2"] .overview-title,
+.car-stage[data-exhibition-chapter="3"] .overview-title,
+.car-stage[data-exhibition-chapter="4"] .overview-title{visibility:hidden;opacity:0;pointer-events:none}
+.car-stage.is-selected .exhibition-story,.car-stage.is-returning .exhibition-story,
+.showroom.is-entering .exhibition-story,.car-stage[data-kinetic-phase="light-flow"] .exhibition-story,
+.car-stage[data-kinetic-phase="reveal"] .exhibition-story{opacity:0;visibility:hidden;pointer-events:none}
+@media(max-width:620px){
+  .exhibition-story{
+    left:17px;bottom:174px;max-width:min(315px,83vw);padding-left:11px;
+    border-color:rgba(217,189,149,.55);
+  }
+  .exhibition-story__eyebrow{font-size:9px;letter-spacing:.14em}
+  .exhibition-story h3{font-size:25px;margin:9px 0 5px;max-width:290px}
+  .exhibition-story p{font-size:11px;max-width:245px}
+  .exhibition-story__nav{gap:3px;margin-top:12px}
+  .exhibition-story__nav button{min-width:37px;min-height:44px;padding:5px 7px;font-size:11px}
+  .car-stage.is-overview .overview-picker:not([hidden]){top:82px}
+}
+@media(prefers-reduced-motion:reduce){
+  .exhibition-story{transition:none}
+  .showroom-scroll-shell{height:100svh}
+}

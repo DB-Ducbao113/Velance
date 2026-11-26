@@ -1,4 +1,4 @@
-import { Color, MeshPhysicalMaterial, MeshPhysicalNodeMaterial } from 'three/webgpu';
+import { Color, Vector3, MeshPhysicalMaterial, MeshPhysicalNodeMaterial } from 'three/webgpu';
 import {
   Fn, uniform, vec3, vec4, mix, smoothstep, mx_noise_float,
   positionGeometry, positionView, positionViewDirection, faceDirection,
@@ -23,7 +23,7 @@ const surfaceNormal = Fn(([height, normal]) => {
 });
 
 export function createCarPaintMaterial(source = new MeshPhysicalMaterial(), options = {}) {
-  const settings = { ...PAINT_PRESETS.metallic, coordinateScale: 1, ...options };
+  const settings = { ...PAINT_PRESETS.metallic, coordinateScale: 1, coordinateOffset: [0,0,0], ...options };
   const physical = Object.fromEntries(['anisotropy', 'clearcoat', 'diffuseRoughness', 'iridescence', 'dispersion', 'retroreflectivity', 'sheen', 'transmission'].map(key => [key, source[key] || 0]));
   const material = new MeshPhysicalNodeMaterial().copy({ ...source, ...physical });
   material.userData = { ...source.userData };
@@ -33,13 +33,14 @@ export function createCarPaintMaterial(source = new MeshPhysicalMaterial(), opti
     orangePeel: uniform(settings.orangePeel),
     pearl: uniform(settings.pearl),
     pearlColor: uniform(new Color(settings.pearlColor)),
-    coordinateScale: uniform(settings.coordinateScale)
+    coordinateScale: uniform(settings.coordinateScale),
+    coordinateOffset: uniform(new Vector3(...settings.coordinateOffset))
   };
   material.paint = controls;
   material.clearcoat = Math.max(source.clearcoat || 0, .9);
   material.clearcoatRoughness = .06;
 
-  const metres = positionGeometry.mul(controls.coordinateScale);
+  const metres = positionGeometry.mul(controls.coordinateScale).add(controls.coordinateOffset);
   const cells = metres.mul(controls.flakeDensity);
   const footprint = cells.fwidth().max(vec3(1e-5));
   const resolved = smoothstep(.5, 1.5, footprint.x.max(footprint.y).max(footprint.z)).oneMinus();

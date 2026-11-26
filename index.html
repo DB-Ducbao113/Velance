@@ -10,23 +10,30 @@
   <link rel="stylesheet" href="./styles/main.css?v=11.13-studio">
   <link rel="stylesheet" href="./styles/landing.css?v=11.9-portal-loop">
   <link rel="stylesheet" href="./styles/archive.css?v=12.7-cinematic">
-  <link rel="stylesheet" href="./styles/showroom-refinement.css?v=12.0">
-  <link rel="preload" as="image" href="./assets/hero/portal-2560.webp" imagesrcset="./assets/hero/portal-1600.webp 1600w, ./assets/hero/portal-2560.webp 2560w" imagesizes="(max-width:620px) 145vw, 100vw" fetchpriority="high">
+  <link rel="stylesheet" href="./styles/showroom-refinement.css?v=12.5-crown-drive">
+  <link rel="stylesheet" href="./styles/studio-tone.css?v=1.0">
+  <link rel="stylesheet" href="./styles/exhibition-journey.css?v=1.0">
+  <link rel="stylesheet" href="./styles/experience-entry.css?v=2.0-soft-arrival">
+  <link rel="preload" as="image" media="(max-width:620px), (pointer:coarse) and (max-width:1024px)" href="./assets/hero/portal-1600.webp" fetchpriority="high">
+  <link rel="preload" as="image" media="(min-width:621px) and (pointer:fine), (min-width:1025px)" href="./assets/hero/portal-2560.webp" imagesrcset="./assets/hero/portal-1600.webp 1600w, ./assets/hero/portal-2560.webp 2560w" imagesizes="100vw" fetchpriority="high">
   <!-- Vendored official bundles: the experience runs fully offline. -->
   <script defer src="./vendor/motion/gsap.min.js"></script>
   <script defer src="./vendor/motion/ScrollTrigger.min.js"></script>
   <script defer src="./vendor/motion/lenis.min.js"></script>
   <script type="importmap">{"imports":{"three":"./vendor/three/three.webgpu.js","three/webgpu":"./vendor/three/three.webgpu.js","three/tsl":"./vendor/three/three.tsl.js","three/addons/":"./vendor/three/addons/","tsl-carpaint":"./packages/tsl-carpaint/src/index.js"}}</script>
-  <link rel="modulepreload" href="./vendor/three/three.core.js">
-  <link rel="modulepreload" href="./vendor/three/three.tsl.js">
-  <link rel="modulepreload" href="./vendor/three/three.webgpu.js">
+  <link rel="modulepreload" media="(min-width:621px) and (pointer:fine), (min-width:1025px)" href="./vendor/three/three.core.js">
+  <link rel="modulepreload" media="(min-width:621px) and (pointer:fine), (min-width:1025px)" href="./vendor/three/three.tsl.js">
+  <link rel="modulepreload" media="(min-width:621px) and (pointer:fine), (min-width:1025px)" href="./vendor/three/three.webgpu.js">
 </head>
 <body data-build="VELANCE">
   <div class="grain" aria-hidden="true"></div>
-  <!-- Generated, text-free scene plate; the UI, ignition and fog are live. -->
+  <!-- Art-directed photographic entrance. Image remains visible even before 3D is ready. -->
   <div class="gate gate--portal" id="gate" role="dialog" aria-modal="true" aria-label="VÉLANCE gallery entrance" data-ignited="false">
     <div class="portal-scene">
-      <img class="portal-image" src="./assets/hero/portal-1600.webp" srcset="./assets/hero/portal-1600.webp 1600w, ./assets/hero/portal-2560.webp 2560w" sizes="(max-width:620px) 145vw, 100vw" alt="McLaren P1-inspired cinematic illustration in a dark gold architectural portal" width="1672" height="941" fetchpriority="high" decoding="async">
+      <picture>
+        <source media="(max-width:620px), (pointer:coarse) and (max-width:1024px)" srcset="./assets/hero/portal-1600.webp">
+        <img class="portal-image" src="./assets/hero/portal-1600.webp" srcset="./assets/hero/portal-1600.webp 1600w, ./assets/hero/portal-2560.webp 2560w" sizes="100vw" alt="McLaren P1-inspired cinematic illustration in a dark gold architectural portal" width="1672" height="941" fetchpriority="high" decoding="async">
+      </picture>
       <svg class="portal-lights" viewBox="0 0 1648 928" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <filter id="portalHalo" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
@@ -48,21 +55,28 @@
       <canvas class="portal-fog" id="portalFog" aria-hidden="true"></canvas>
     </div>
     <div class="portal-vignette" aria-hidden="true"></div>
-    <div class="gate-hero"><h1 class="gate-hero-type">VÉLANCE</h1></div>
+    <div class="gate-hero">
+      <h1 class="gate-hero-type">VÉLANCE</h1>
+      <span class="gate-hero-caption">16 HYPERCARS</span>
+    </div>
     <div class="gate-bottom">
-      <span class="gate-model">P1</span>
-      <button type="button" id="gateEnter" class="gate-cta">ENTER <span aria-hidden="true">↗</span></button>
+      <button type="button" id="gateEnter" class="gate-cta" aria-label="Enter the VÉLANCE gallery">
+        <span class="gate-cta-label">ENTER GALLERY</span>
+        <span class="gate-cta-arrow" aria-hidden="true">↗</span>
+      </button>
     </div>
   </div>
   <header class="topbar" id="topbar">
     <a class="identity" href="#showroom" id="brandLink" aria-label="Return to showroom"><strong class="wordmark">VÉLANCE</strong></a>
     <nav class="topnav" aria-label="Primary">
+      <a href="./index.html?intro" id="navEntrance">ENTRANCE</a>
       <a href="#review" id="navReview" hidden>ANGLES</a>
       <a href="#board" id="navBoard" hidden>ARCHIVE</a>
     </nav>
   </header>
   <main>
     <!-- A: REAL GLB MODELS INSIDE INDIVIDUAL PARKING BAYS -->
+    <div class="showroom-scroll-shell" id="showroomScroll">
     <section id="showroom" class="showroom" aria-label="Private luxury 3D vehicle garage">
       <!-- 3D architectural environment, rendered offline from modeled garage geometry.
            This is a backdrop only; parked cars are native interactive GLB models. -->
@@ -77,14 +91,28 @@
       <div class="room-topline"><span><i class="indicator"></i> 3D GALLERY</span><span>16 CARS</span></div>
       <div class="hero-copy" id="heroCopy"><h1>THE GARAGE.</h1></div>
       <div class="garage-bay-rail" id="bayRail" aria-hidden="true"></div>
-      <div class="garage-entrance-marker" aria-hidden="true"><span>16 CARS</span><i></i><span>2 ROWS</span></div>
-      <div class="car-stage" id="carStage" aria-label="Drag horizontally to browse real 3D cars parked in numbered bays">
+      <div class="garage-entrance-marker" aria-hidden="true"><span>16 CARS</span><i></i><span>VÉLANCE STADIUM</span></div>
+      <div class="car-stage" id="carStage" aria-label="Drag to explore the sixteen exhibits inside the VÉLANCE stadium">
         <div class="car-lineup" id="carLineup"></div>
         <div class="overview-title" id="overviewTitle" aria-hidden="true">
           <h2>ALL <em>16.</em></h2>
-          <span class="overview-sub">2 ROWS</span>
+          <span class="overview-sub">THE GRAND EXHIBITION · FOUR PAVILIONS</span>
           <i class="overview-rule"></i>
         </div>
+        <aside class="exhibition-story" id="exhibitionStory" aria-label="VÉLANCE exhibition journey">
+          <span class="exhibition-story__eyebrow" id="exhibitionStoryEyebrow">THE REVEAL · 00 / 05</span>
+          <h3 id="exhibitionStoryTitle">Sixteen machines. One stage.</h3>
+          <p id="exhibitionStoryDescription">An extraordinary collection inside the VÉLANCE stadium.</p>
+          <nav class="exhibition-story__nav" aria-label="Exhibition chapters" id="exhibitionStoryNav">
+            <button type="button" data-chapter="0" aria-label="Stadium reveal" aria-current="step">00</button>
+            <button type="button" data-chapter="1" aria-label="Gallery 1: The Origins">I</button>
+            <button type="button" data-chapter="2" aria-label="Gallery 2: The Velocity">II</button>
+            <button type="button" data-chapter="3" aria-label="Gallery 3: The Icons">III</button>
+            <button type="button" data-chapter="4" aria-label="Gallery 4: The Future">IV</button>
+            <button type="button" data-chapter="5" aria-label="The Grand Stage">●</button>
+          </nav>
+        </aside>
+        <div class="drive-status" id="driveStatus" role="status" aria-live="polite" hidden><span>PREPARING THE MACHINE</span><strong></strong><i aria-hidden="true"></i></div>
         <div class="stage-readout" id="stageReadout" role="status" aria-live="polite">PREPARING THE GALLERY</div>
       </div>
       <!-- Film-style title and scanning light during the uninterrupted 3D camera approach. -->
@@ -100,15 +128,16 @@
         </div>
       </div>
       <button type="button" id="cancelApproach" class="cancel-approach" aria-label="Cancel approach and return to garage">← BACK</button>
-      <div class="garage-loader" id="garageLoader" aria-hidden="true">
-        <strong>LOADING</strong>
-        <div class="loader-track"><i id="loaderBar"></i></div>
-        <span class="loader-count" id="loaderCount">00 / 16</span>
+      <div class="garage-loader" id="garageLoader" role="status" aria-live="polite" aria-label="Preparing the gallery">
+        <span class="loader-orbit" aria-hidden="true"></span>
+        <span class="loader-content"><strong id="loaderStatus">Preparing gallery</strong><span class="loader-track" aria-hidden="true"><i id="loaderBar"></i></span></span>
+        <span class="loader-count" id="loaderCount" aria-hidden="true">00 / 16</span>
+        <button type="button" class="loader-retry" id="loaderRetry" hidden>RETRY</button>
       </div>
       <div class="home-controls" id="homeControls">
         <div class="home-center">
           <div class="home-viewtools">
-            <button type="button" id="rowBtn" class="viewtool" aria-pressed="false" aria-label="Switch between the front and rear row of bays">REAR <span>⇅</span></button>
+            <button type="button" id="rowBtn" class="viewtool" aria-pressed="false" aria-label="Switch between the north and south galleries">SOUTH <span>⇅</span></button>
             <button type="button" id="overviewBtn" class="viewtool" aria-pressed="false" aria-label="View the whole gallery from above">ALL 16 <span>⛶</span></button>
             <button type="button" id="lightShowBtn" class="viewtool" aria-label="Replay the cinematic showroom lights">LIGHTS <span>✦</span></button>
           </div>
@@ -143,6 +172,7 @@
         </div>
       </section>
     </section>
+    </div>
 
     <!-- C: One editorial archive; photographs or explicitly identified 3D renders. -->
     <div id="review" class="review-collection" hidden>
@@ -165,7 +195,7 @@
     <div class="viewer-footer"><span id="viewerLabel"></span><div id="viewerCredit"></div></div>
   </dialog>
   <div class="notice" id="notice" hidden role="status"><p id="noticeText"></p><button type="button" id="noticeDismiss" aria-label="Dismiss notification">×</button></div>
-  <script type="module" src="./src/ui/app.js?v=12.7-cinematic"></script>
+  <script type="module" src="./src/ui/app.js?v=wheel-cinematic-2"></script>
   <script type="module" src="./src/telemetry/preview.js?v=12.3"></script>
 </body>
 </html>

@@ -1,0 +1,205 @@
+/* VÉLANCE — Quiet Arrival / a cool neutral pairing and photo-safe type.
+   Overrides the legacy portal stylesheet without changing any 3D assets.
+   Color, fonts and spacing build on the VÉLANCE brand tokens in main.css. */
+:root {
+  /* Obsidian + porcelain / titanium secondary / one restrained warm accent. */
+  --arrival-ink: #0b0f12;
+  --arrival-surface: #1c2329;
+  --arrival-ivory: #eef0ef;
+  --arrival-titanium: #b6c0c6;
+  --arrival-champagne: #bea486;
+  --arrival-edge: rgba(203, 214, 219, .32);
+  --arrival-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* 01 — The image is the hero. No extra glass panels covering the car. */
+.gate.gate--portal { background: var(--arrival-ink); transition: opacity .72s ease, visibility .72s; }
+.gate.gate--portal::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 70% 60% at 50% 56%, var(--arrival-surface), var(--arrival-ink) 86%);
+}
+.gate.gate--portal .portal-scene {
+  z-index: 1; animation: arrival-photo .95s var(--arrival-ease) both;
+  transition: transform .72s var(--arrival-ease);
+}
+.gate.gate--portal .portal-vignette {
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(6,9,12,.72) 0%, rgba(6,9,12,.23) 16%, transparent 35%, rgba(6,9,12,.06) 65%, rgba(2,4,6,.76) 100%),
+    radial-gradient(ellipse 83% 62% at 50% 53%, transparent 58%, rgba(0,0,0,.25) 100%);
+}
+.gate.gate--portal .portal-fog { opacity: .34; }
+.gate.gate--portal.is-leaving .portal-scene {
+  animation: none; transform: translate3d(-50%,-50%,0) scale(1.035);
+}
+
+/* Compact brand rail. Metadata is on the opposite side, never under the
+   wordmark or across the car's roofline. */
+.gate.gate--portal .gate-hero {
+  position: absolute; z-index: 4;
+  inset: max(42px,env(safe-area-inset-top)) clamp(28px,5.1vw,78px) auto;
+  display: flex; align-items: center; justify-content: space-between; flex-direction: row; gap: 24px;
+  pointer-events: none;
+}
+.gate.gate--portal .gate-hero-type {
+  position: relative; left: auto; top: auto; margin: 0; padding: 0;
+  color: var(--arrival-ivory); -webkit-text-fill-color: var(--arrival-ivory);
+  background: none; filter: none; text-align: left;
+  text-shadow: 0 3px 16px rgba(0,0,0,.56);
+  font: 400 clamp(44px,4.3vw,64px)/1 var(--serif);
+  letter-spacing: .006em; white-space: nowrap;
+  opacity: 1; transform: none;
+  animation: arrival-mark .78s var(--arrival-ease) .1s both;
+}
+.gate.gate--portal .gate-hero-caption {
+  position: relative; left: auto; top: auto; width: auto; margin: 0;
+  color: var(--arrival-titanium);
+  font: 500 10px/1.5 var(--sans); letter-spacing: .18em;
+  text-align: right; white-space: nowrap; text-shadow: 0 2px 12px rgba(0,0,0,.75);
+  animation: arrival-label .7s var(--arrival-ease) .25s both;
+}
+
+/* 02 — The action is a single softened crystal capsule; the bloom stays
+   inside the button. Hover/pressed states use only composite transforms. */
+.gate.gate--portal .gate-bottom {
+  position: absolute; left: 50%; right: auto; bottom: clamp(36px,7.5svh,88px);
+  width: auto; display: block; z-index: 5; transform: translateX(-50%);
+}
+.gate.gate--portal .gate-cta {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; justify-content: center; align-items: center; gap: 27px;
+  min-height: 60px; min-width: 228px; padding: 0 24px 0 32px;
+  border: 1px solid var(--arrival-edge); border-radius: 999px;
+  color: var(--arrival-ivory);
+  background: rgba(19,25,30,.85);
+  font: 500 11px/1 var(--sans); letter-spacing: .145em;
+  box-shadow: 0 9px 32px rgba(0,0,0,.29), inset 0 1px 0 rgba(231,239,242,.10);
+  backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(11px);
+  transition: transform .34s var(--arrival-ease), border-color .32s, background .32s, box-shadow .32s;
+  animation: arrival-action .7s var(--arrival-ease) .5s both;
+  will-change: auto;
+}
+.gate.gate--portal .gate-cta::before {
+  content: ''; position: absolute; inset: 1px; border-radius: inherit;
+  background: radial-gradient(ellipse 68% 65% at 50% -30%,rgba(229,235,238,.10),transparent 94%);
+  pointer-events: none; opacity: .9; transition: opacity .3s;
+}
+.gate.gate--portal .gate-cta .gate-cta-label,
+.gate.gate--portal .gate-cta .gate-cta-arrow { position: relative; z-index: 1; white-space: nowrap; }
+.gate.gate--portal .gate-cta .gate-cta-arrow {
+  color: var(--arrival-champagne); font: 400 19px/1 var(--sans); letter-spacing: 0;
+  transition: transform .32s var(--arrival-ease);
+}
+.gate.gate--portal .gate-cta:hover {
+  transform: translateY(-2px);
+  background: rgba(37,44,49,.93);
+  border-color: rgba(222,231,235,.67);
+  box-shadow: 0 16px 38px rgba(0,0,0,.34), inset 0 1px 0 rgba(233,240,243,.15);
+}
+.gate.gate--portal .gate-cta:hover .gate-cta-arrow { transform: translate(3px,-3px); }
+.gate.gate--portal .gate-cta:active { transform: translateY(0) scale(.985); }
+.gate.gate--portal .gate-cta:focus-visible {
+  outline: 2px solid var(--arrival-ivory); outline-offset: 5px;
+}
+.gate.gate--portal .gate-cta:disabled {
+  cursor: progress; opacity: .94; transform: none;
+}
+.gate.gate--portal .gate-cta:disabled .gate-cta-arrow { display: none; }
+.gate.gate--portal .gate-cta[data-state='opening'] .gate-cta-label { letter-spacing: .17em; }
+
+/* 03 — Gallery initialization is a small frosted capsule, not a box or a
+   second landing page. No visible 00/16: one model unlocks the experience. */
+.showroom .garage-loader {
+  position: absolute; inset: auto auto clamp(120px,17svh,175px) 50%;
+  width: auto; min-width: 236px; max-width: calc(100% - 36px);
+  min-height: 62px; height: auto; padding: 13px 21px;
+  display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 13px;
+  z-index: 19; pointer-events: none;
+  border: 1px solid var(--arrival-edge); border-radius: 999px;
+  background: rgba(19,25,30,.9);
+  box-shadow: 0 12px 42px rgba(0,0,0,.25), inset 0 1px 0 rgba(231,239,242,.10);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transform: translateX(-50%); opacity: 1; visibility: visible;
+  transition: opacity .45s ease,visibility .45s,transform .45s var(--arrival-ease);
+}
+.showroom .garage-loader.is-done {
+  opacity: 0; visibility: hidden; transform: translate(-50%,8px);
+}
+.showroom .garage-loader .loader-orbit {
+  flex: none; width: 19px; height: 19px; border-radius: 50%;
+  border: 2px solid rgba(214,224,229,.20); border-top-color: var(--arrival-champagne);
+  animation: arrival-pending 1.15s linear infinite;
+}
+.showroom .garage-loader .loader-content { display: flex; flex:1; flex-direction: column; align-items: stretch; gap: 9px; min-width: 0; }
+.showroom .garage-loader strong {
+  margin: 0; font: 500 12px/1.35 var(--sans); font-style: normal;
+  letter-spacing: .025em; color: var(--arrival-ivory); white-space: nowrap;
+}
+.showroom .garage-loader .loader-track {
+  width: 100%; max-width: none; height: 2px; margin: 0; border-radius: 8px;
+  background: rgba(209,219,224,.20); overflow: hidden; position: relative;
+}
+.showroom .garage-loader .loader-track::after {
+  content: ''; position: absolute; inset: 0; width: 42%; border-radius: 8px;
+  background: linear-gradient(90deg,transparent,rgba(198,210,217,.76),transparent);
+  animation: arrival-progress 1.6s ease-in-out infinite;
+}
+.showroom .garage-loader .loader-track i { background: var(--arrival-champagne); transition: width .4s ease; height: 100%; }
+.showroom .garage-loader .loader-count { display: none; }
+.showroom .garage-loader.is-error { gap: 11px; padding-right: 12px; }
+.showroom .garage-loader.is-error .loader-orbit { animation: none; border-color: var(--arrival-titanium); }
+.showroom .garage-loader.is-error .loader-track::after { animation: none; opacity: 0; }
+.showroom .garage-loader .loader-retry {
+  pointer-events: auto; border: 1px solid var(--arrival-edge);
+  background: rgba(213,223,227,.09); color: var(--arrival-ivory);
+  height: 36px; min-width: 65px; padding: 0 10px; border-radius: 999px;
+  font: 600 10px var(--sans); letter-spacing: .09em;
+}
+.showroom .garage-loader .loader-retry:focus-visible { outline: 2px solid var(--arrival-ivory); outline-offset: 3px; }
+.showroom .garage-loader .loader-retry:hover { background: rgba(213,223,227,.20); }
+
+@keyframes arrival-photo { from {opacity:.45;filter:brightness(.72)} to {opacity:1;filter:brightness(1)} }
+@keyframes arrival-mark { from {opacity:0;translate:0 13px} to {opacity:1;translate:0 0} }
+@keyframes arrival-label { from {opacity:0;translate:0 7px} to {opacity:1;translate:0 0} }
+@keyframes arrival-action { from {opacity:0;translate:0 12px} to {opacity:1;translate:0 0} }
+@keyframes arrival-pending { to {transform:rotate(360deg)} }
+@keyframes arrival-progress { 0% {transform:translateX(-110%)} 100% {transform:translateX(260%)} }
+
+@media (max-width:840px) and (orientation: portrait) {
+  .gate.gate--portal .portal-scene { width: 151vw; top: 48%; }
+  .gate.gate--portal .portal-vignette {
+    background: linear-gradient(180deg, var(--arrival-ink) 0%, rgba(11,15,18,.97) 13%, rgba(11,15,18,.4) 32%, rgba(11,15,18,.05) 41%, rgba(11,15,18,.06) 62%,rgba(11,15,18,.88) 82%,var(--arrival-ink) 100%);
+  }
+  .gate.gate--portal .gate-hero { inset: max(45px,env(safe-area-inset-top)) 22px auto; gap: 14px; }
+  .gate.gate--portal .gate-hero-type { font-size: clamp(37px,5.5vw,49px); letter-spacing: 0; }
+  .gate.gate--portal .gate-hero-caption { font-size: 9px; letter-spacing: .10em; }
+  .gate.gate--portal .gate-bottom { bottom: max(49px,calc(6svh + env(safe-area-inset-bottom))); }
+  .gate.gate--portal .gate-cta { min-width: 225px; min-height: 58px; gap: 24px; padding: 0 23px 0 28px; }
+  .showroom .garage-loader { bottom: max(130px,17svh); min-width: 226px; min-height: 58px; padding: 12px 19px; }
+}
+@media (max-width:380px) and (orientation:portrait) {
+  .gate.gate--portal .gate-hero { left: 18px; right: 18px; gap: 10px; }
+  .gate.gate--portal .gate-hero-type { font-size: 35px; }
+  .gate.gate--portal .gate-hero-caption { font-size: 8px; letter-spacing: .04em; }
+  .gate.gate--portal .gate-bottom { bottom: max(41px,calc(5svh + env(safe-area-inset-bottom))); }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .gate.gate--portal .gate-hero { inset: 5vh 26px auto; gap: 12px; }
+  .gate.gate--portal .gate-hero-type { font-size: min(4.5vw,12vh); }
+  .gate.gate--portal .gate-hero-caption { font-size: 8px; }
+  .gate.gate--portal .gate-bottom { bottom: max(15px,4svh); }
+  .gate.gate--portal .gate-cta { min-height: 47px; min-width: 210px; }
+  .showroom .garage-loader { bottom: 105px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gate.gate--portal .portal-scene,
+  .gate.gate--portal .gate-hero-type,
+  .gate.gate--portal .gate-hero-caption,
+  .gate.gate--portal .gate-cta,
+  .showroom .garage-loader .loader-orbit,
+  .showroom .garage-loader .loader-track::after { animation: none; translate: none; opacity: 1; filter: none; }
+  .gate.gate--portal,.gate.gate--portal .portal-scene,
+  .gate.gate--portal .gate-cta,.showroom .garage-loader { transition: none; }
+  .showroom .garage-loader .loader-track::after { opacity: 0; }
+}

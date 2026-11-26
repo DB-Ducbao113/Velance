@@ -6,12 +6,14 @@
 import { VEHICLES } from '../data/vehicles.js';
 import { createArchive } from './archive.js?v=12.7-cinematic';
 import { bootPortal } from '../motion/portal.js?v=12.5-memory';
+import { shouldSeedEntrance, galleryURL, startEntranceSeed } from '../engine/entrance-prefetch.js?v=1';
 import { bootVelanceMotion, refreshVelanceMotion, motionScrollTo, playSelectedMotion, resetSelectedMotion } from '../motion/motion.js?v=12.6-safari';
 const $ = id => document.getElementById(id);
 const clamp = (n, min = 0, max = 1) => Math.min(max, Math.max(min, n));
 const pad = n => String(n).padStart(2, '0');
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phoneDevice=matchMedia('(max-width:620px)').matches||/iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent||'');
 const IMG_FILES = ['01-front-three-quarter.webp', '02-near-front.webp', '03-side-profile.webp', '04-rear-three-quarter.webp', '05-signature.webp'];
 const SHOTS = [
   { title: 'FRONT', emphasis: '¾', label: 'FRONT ¾' },
@@ -23,8 +25,29 @@ const SHOTS = [
 const state = {
   focus: Math.max(0, VEHICLES.findIndex(v => v.id === (new URLSearchParams(location.search).get('car') || 'mclarenp1'))),
   selected: null, engine: null, engineError: null, visibleImages: 0, fallback: false,
+  gpuRecoveryStarted: false,
   booting: true, pendingSelect: null, selectionGeneration: 0, reviewTimer: null, reviewReady: false, pendingScroll: null
 };
+const EXHIBITION_STORY = [
+  ['THE REVEAL','Sixteen machines. One stage.','An extraordinary collection inside the VÉLANCE stadium.',0],
+  ['I / THE ORIGINS','Form becomes legend.','A curated gallery of silhouette, form and engineering.',.20],
+  ['II / THE VELOCITY','Designed to defy air.','A study of speed, aero surfaces and mechanical ambition.',.39],
+  ['III / THE ICONS','Beyond the ordinary.','Objects of design, identity and lasting character.',.58],
+  ['IV / THE FUTURE','The next horizon.','New possibilities in performance and technology.',.77],
+  ['THE GRAND STAGE','Choose a machine.','Select a hypercar and watch its procession to the center.',.96]
+];
+function showExhibitionChapter(index) {
+  const chapter=EXHIBITION_STORY[index]; if(!chapter)return;
+  const eyebrow=$('exhibitionStoryEyebrow'),title=$('exhibitionStoryTitle'),description=$('exhibitionStoryDescription');
+  if(!eyebrow||!title||!description)return;
+  eyebrow.textContent=chapter[0]+'  ·  '+String(index).padStart(2,'0')+' / 05';
+  title.textContent=chapter[1];description.textContent=chapter[2];
+  for(const button of $('exhibitionStoryNav').querySelectorAll('button')){
+    if(Number(button.dataset.chapter)===index)button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+  }
+  $('carStage').dataset.exhibitionChapter=String(index);
+}
 const archive = createArchive(() => state.visibleImages++);
 function toast(text) { $('noticeText').textContent = text; $('notice').hidden = false; }
 function modelStatus(text) { $('selectedModelStatus').textContent = text; }
@@ -44,8 +67,14 @@ function pendingPreview(index) {
 
 /* ------------------------------------------------------------ 3D boot */
 async function boot3D() {
+  let entranceSeed = null;
   try {
-    const { GarageShowroom } = await import('../engine/showroom.js?v=12.5-memory');
+    // The first bay in entrance reveal order is index 0. Start its transfer
+    // before downloading/evaluating the renderer and initializing the GPU.
+    if (!phoneDevice&&shouldSeedEntrance({entrance:state.fullEntrance,hidden:document.hidden,connection:navigator.connection})) {
+      entranceSeed = startEntranceSeed({index:0,url:galleryURL(VEHICLES[0].file,location.href)});
+    }
+    const { GarageShowroom } = await import('../engine/showroom.js?v=wheel-cinematic-2');
     const engine = await GarageShowroom.create({
       stage: $('carStage'),
       labelHost: $('carLineup'),
@@ -53,12 +82,20 @@ async function boot3D() {
       focus: state.focus,
       reduced: reduceMotion,
       preloadEntrance: !!state.fullEntrance,
+      entranceSeed,
       onProgress: (loaded, total, index) => {
         $('showroom').classList.add('is-3d');
         $('loaderBar').style.width = `${Math.round(loaded / total * 100)}%`;
         $('loaderCount').textContent = `${pad(loaded)} / ${pad(total)}`;
         readout(`${loaded}/${total} LOADED`);
-        if (!state.fullEntrance || loaded === total) $('garageLoader').classList.add('is-done');
+        // The editorial entrance only waits for the first usable Gallery GLB.
+        // The other fifteen models stream in stages, without keeping the old
+        // fullscreen LOADING typography on top of the experience.
+        if (loaded>=1) {
+          $('garageLoader').classList.add('is-done');
+          $('garageLoader').classList.remove('is-error');
+          $('loaderRetry').hidden = true;
+        }
         if (state.selected === index && state.engine) {
           $('selectedModelHost').querySelectorAll('.model-loading-preview,.fallback-selected-img').forEach(el => el.remove());
           modelStatus('DRAG TO EXPLORE · REAL GLB');
@@ -66,7 +103,12 @@ async function boot3D() {
           $('selectedAsset').textContent = `${(state.engine.cars.get(index)?.userData.triangles || 0).toLocaleString()} TRIANGLES`;
         }
       },
-      onReady: () => { if (!state.fullEntrance) { readout('3D READY'); $('garageLoader').classList.add('is-done'); } },
+      onReady: () => {
+        readout('3D READY');
+        $('garageLoader').classList.add('is-done');
+        $('garageLoader').classList.remove('is-error');
+        $('loaderRetry').hidden = true;
+      },
       onDetailReady: i => {
         if(state.selected!==i||!state.engine)return;
         $('selectedAsset').textContent=`${(state.engine.cars.get(i)?.userData.triangles||0).toLocaleString()} TRIANGLES`;
@@ -76,11 +118,41 @@ async function boot3D() {
         console.warn('[VÉLANCE / DETAIL]',i,msg);
         if(state.selected===i&&state.engine?.cars.has(i))modelStatus('DRAG TO EXPLORE · GALLERY GLB');
       },
+      onRendererFailure: reason => {
+        if(state.gpuRecoveryStarted)return;
+        state.gpuRecoveryStarted=true;
+        console.error('[VÉLANCE / GPU] Renderer failed:',reason);
+        const url=new URL(location.href);
+        if(url.searchParams.get('backend')==='webgl'){
+          state.engineError=new Error(String(reason));
+          buildFallback();
+          return;
+        }
+        // A device that has already failed cannot be reused by three.js.
+        // Reload once with the WebGL2 backend and a smaller framebuffer,
+        // keeping the current car query and skipping the repeated entrance.
+        url.searchParams.set('backend','webgl');
+        url.searchParams.set('quality','eco');
+        url.searchParams.set('nointro','');
+        url.searchParams.set('gpuRecovered','1');
+        location.replace(url.href);
+      },
       onError: (i, msg) => {
         console.warn('[VÉLANCE / BAY]', i, msg);
         readout(`BAY ${pad(i + 1)} ASSET UNAVAILABLE`);
-        // In on-demand mode there might be no next machine to clear loader.
-        if (!state.fullEntrance) $('garageLoader').classList.add('is-done');
+        // Do not hide the only loading feedback when the first model fails.
+        // Keep one precise recovery action; a later successful model still
+        // dismisses the capsule without user intervention.
+        if ((state.engine?.parked??0)===0 &&
+            (i===(state.engine?.focus??state.focus)||(state.fullEntrance&&i===0))) {
+          $('loaderStatus').textContent = "Couldn't load gallery";
+          $('garageLoader').setAttribute('aria-label',"Couldn't load gallery");
+          $('loaderRetry').hidden = false;
+          $('garageLoader').classList.add('is-error');
+          $('garageLoader').classList.remove('is-done');
+        } else if ((state.engine?.parked??0)>0) {
+          $('garageLoader').classList.add('is-done');
+        }
         if (state.selected === i) {
           const v = VEHICLES[i];
           const host = $('selectedModelHost');
@@ -102,17 +174,25 @@ async function boot3D() {
         btn.disabled = !!state.engine?.cinema;
         if (state.fullEntrance && on && !state.engine?.cinema) {
           state.fullEntrance = false;
-          $('garageLoader').classList.add('is-done');
-          readout(`${state.engine.cars.size}/${VEHICLES.length} LOADED`);
+          // Opening the camera is not the same as having a usable 3D model.
+          // On phones the portal can transition before its first GLB finishes.
+          // Keep the redesigned loader visible until onProgress/onReady fires.
+          if (state.engine?.cars.size > 0) {
+            $('garageLoader').classList.add('is-done');
+            readout(`${state.engine.cars.size}/${VEHICLES.length} LOADED`);
+          }
         }
       }
     });
     state.engine = engine;
+    showExhibitionChapter(engine.exhibitionChapter??0);
+    state.engine.setScrollProgress?.(window.__VELANCE_SHOWROOM_SCROLL__ || 0);
     $('showroom').classList.add('is-3d');
     $('activeCount').textContent = pad(state.focus + 1);
     $('totalCount').textContent = pad(VEHICLES.length);
     syncRow(state.focus);
   } catch (error) {
+    entranceSeed?.cancel();
     state.engineError = error;
     console.warn('[VÉLANCE] 3D engine unavailable, image fallback engaged:', error);
     buildFallback();
@@ -200,7 +280,7 @@ function selectVehicle(index) {
         if (current()) openReviews(v);
       }, 120);
     };
-    state.engine.select(index, $('selectedModelHost'), reveal, landed);
+    if(state.engine.select(index, $('selectedModelHost'), reveal, landed)===false){backHome();return;}
   } else {
     const host = $('selectedModelHost');
     host.innerHTML = `<img class="fallback-selected-img" src="./assets/images/${v.id}/${IMG_FILES[0]}" alt="${esc(v.make)} ${esc(v.name)}">`;
@@ -263,11 +343,25 @@ function scrollToReview(target = 'review') {
 }
 
 /* --------------------------------------------------------- entrance gate */
-function bootGate() {
-  const gate = $('gate');
+let retainedGate = null, gateButtonHTML = '';
+function bootGate({ reopen = false } = {}) {
+  if(reopen && $('gate'))return;
+  const gate = reopen ? retainedGate : $('gate');
   if (!gate) return;
+  if(!reopen){retainedGate=gate;gateButtonHTML=gate.querySelector('#gateEnter').innerHTML;}
   // Automated sessions and ?nointro go straight to the gallery.
-  if (navigator.webdriver || new URLSearchParams(location.search).has('nointro')) { gate.remove(); return; }
+  const params = new URLSearchParams(location.search);
+  if (!reopen && (params.has('nointro') || (navigator.webdriver && !params.has('intro')))) { gate.remove(); return; }
+  if(reopen){
+    // Internal navigation: keep the same document, engine and Gallery models.
+    state.pendingSelect=null;
+    if(state.selected!==null)backHome();
+    gate.classList.remove('is-leaving');
+    delete gate.dataset.ignited;
+    const enter=gate.querySelector('#gateEnter');enter.disabled=false;enter.innerHTML=gateButtonHTML;
+    enter.removeAttribute('data-state');enter.removeAttribute('aria-busy');
+    document.body.prepend(gate);
+  }
   // The portal is a modal even while the gallery initializes behind it.
   const background = [$('topbar'), document.querySelector('main'), $('notice')].filter(Boolean);
   const previousInert = background.map(el => el.inert);
@@ -276,7 +370,11 @@ function bootGate() {
   const button = $('gateEnter');
   button.focus({ preventScroll: true });
   document.body.classList.add('gate-open');
-  state.fullEntrance = true;
+  if(!reopen)state.fullEntrance = true;
+  else {
+    const prepare=()=>{if($('gate')===gate&&state.engine&&!state.engine.entrancePrepared)state.engine.prepareEntrance();};
+    if(state.engine)prepare();else state.bootPromise?.then(prepare);
+  }
   const portal = bootPortal(gate, reduceMotion);
   let leaving = false;
   const enter = async () => {
@@ -286,10 +384,12 @@ function bootGate() {
     // Keep the live portal visible until the renderer can show the garage.
     // Do not wait for all sixteen transfers: the reveal clock handles that.
     button.disabled = true;
-    button.textContent = 'PREPARING…';
+    button.dataset.state = 'opening';
+    button.setAttribute('aria-busy','true');
+    button.querySelector('.gate-cta-label').textContent = 'OPENING';
     gate.focus({ preventScroll: true });
     await state.bootPromise;
-    playEntrance({ stayOverview: true });
+    if(!reopen || (state.engine&&!state.engine.overview&&!state.engine.flight))playEntrance({ stayOverview: true });
     gate.classList.add('is-leaving');
     document.body.classList.remove('gate-open');
     window.scrollTo(0, 0);
@@ -300,7 +400,7 @@ function bootGate() {
       window.scrollTo(0, 0);
     }, reduceMotion ? 0 : 950);
   };
-  button.addEventListener('click', enter);
+  button.addEventListener('click', enter, {once:true});
 }
 /* First visit stays above the entire collection. LIGHTS replays the crane. */
 function playEntrance({ stayOverview = false } = {}) {
@@ -345,14 +445,32 @@ function syncRow(i) {
   const rear = i >= 8;
   const btn = $('rowBtn');
   btn.setAttribute('aria-pressed', String(rear));
-  btn.innerHTML = rear ? 'FRONT ROW <span>⇅</span>' : 'REAR ROW <span>⇅</span>';
+  btn.innerHTML = rear ? 'NORTH GALLERY <span>⇅</span>' : 'SOUTH GALLERY <span>⇅</span>';
 }
 function installHandlers() {
+  $('carStage').addEventListener('velance:exhibition-chapter',e=>showExhibitionChapter(e.detail.index));
+  $('exhibitionStoryNav').addEventListener('click',e=>{
+    const button=e.target.closest('button[data-chapter]');
+    if(!button||state.selected!==null)return;
+    const index=Number(button.dataset.chapter);
+    const chapter=EXHIBITION_STORY[index];
+    const shell=$('showroomScroll');if(!chapter||!shell)return;
+    if(reduceMotion){
+      // Full curatorial text remains available without scroll animation.
+      state.engine?.setScrollProgress(chapter[3]);
+      showExhibitionChapter(index);
+      return;
+    }
+    const travel=Math.max(0,shell.offsetHeight-innerHeight);
+    const top=window.scrollY+shell.getBoundingClientRect().top;
+    window.scrollTo({top:top+travel*chapter[3],behavior:reduceMotion?'instant':'smooth'});
+  });
   $('totalCount').textContent = pad(VEHICLES.length);
   $('activeCount').textContent = pad(state.focus + 1);
   $('prevCar').addEventListener('click', () => state.engine ? state.engine.prev() : scrollFallback(-1));
   $('nextCar').addEventListener('click', () => state.engine ? state.engine.next() : scrollFallback(1));
   $('selectCar').addEventListener('click', () => selectVehicle(state.engine ? state.engine.focus : state.focus));
+  $('loaderRetry').addEventListener('click', () => window.location.reload());
   $('overviewBtn').addEventListener('click', () => state.engine?.toggleOverview());
   $('lightShowBtn').addEventListener('click', playEntrance);
   $('rowBtn').addEventListener('click', () => { const e = state.engine; if (!e) return; e.toggleRow(); });
@@ -360,9 +478,15 @@ function installHandlers() {
   $('zoomReset').addEventListener('click', () => state.engine?.resetView());
   $('autoOrbit').addEventListener('click', () => state.engine?.setAutoShot(!state.engine.autoShot));
   $('carStage').addEventListener('velance:auto-shot', e => $('autoOrbit').setAttribute('aria-pressed', String(e.detail)));
+  $('carStage').addEventListener('velance:showroom-scroll', e => state.engine?.setScrollProgress(e.detail));
   $('backToGarageTop').addEventListener('click', backHome);
   $('cancelApproach').addEventListener('click', backHome);
+  $('carStage').addEventListener('velance:drive-phase',e=>{if(e.detail==='outbound')modelStatus('ROLLING TO THE CENTER');else if(e.detail==='approach')modelStatus('APPROACHING CENTRAL STAGE');});
   $('boardBack').addEventListener('click', backHome);
+  $('navEntrance').addEventListener('click', e => {
+    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();bootGate({reopen:true});
+  });
   $('brandLink').addEventListener('click', e => { e.preventDefault(); if (state.selected !== null) backHome(); else motionScrollTo($('showroom')); });
   $('navReview').addEventListener('click', e => { e.preventDefault(); scrollToReview(); });
   $('navBoard').addEventListener('click', e => { e.preventDefault(); scrollToReview('board'); });

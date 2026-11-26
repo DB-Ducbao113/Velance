@@ -29,3 +29,17 @@ tools/delivery/releases/
 *.pfx
 id_rsa*
 id_ed25519*
+
+# Local QA and non-redistributable development media
+/tasks/
+/tools/perf/results/**
+!/tools/perf/results/
+/tools/render/cinematic-batch-*/
+/tools/render/cinematic-queue/
+/assets/hero/portal-source.png
+/assets/hero/mclaren-p1-photo-desktop.webp
+/assets/hero/portal-1280-mobile.webp
+/assets/models/mobile-detail/
+/assets/models/gallery/overview-*.glb
+/assets/models/detail/[0-9][0-9]-*.glb
+/assets/environment/*-dev*.webp

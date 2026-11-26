@@ -81,6 +81,16 @@ test('allowlist preserves P2 mutable routes while excluding hidden, source maps 
     '/src\\app.js', '//src/app.js', '/src//app.js', '/assets/models_original/a.glb',
     '/assets/images/car/a.png', '/ops/api.js', '/favicon.ico']) assert.equal(publicPath(path), false, path);
   assert.equal(publicPath('/assets/images/car/a.webp', { release: true }), true);
+  assert.equal(publicPath('/assets/models/mobile-detail/mobile-05-mclarenp1.glb', {release:true}),true);
+  assert.equal(publicPath('/assets/hero/portal-1280-mobile.webp',{release:true}),true);
+  assert.equal(publicPath('/assets/models/mobile-detail/mobile-14-mclaren765lt.glb', {release:true}),true);
+  assert.equal(publicPath('/assets/models/mobile-detail/source-budget.glb', {release:true}),false);
+  assert.equal(publicPath('/assets/models/mobile-detail/../detail/a.glb', {release:true}),false);
+  for (const release of [false,true]) {
+    assert.equal(publicPath('/fleet-4k-review.html', {release}), false);
+    assert.equal(publicPath('/fleet-4k-review-draft.html', {release}), false);
+    assert.equal(publicPath('/fleet-4k-review.html/private', {release}), false);
+  }
   for (const release of [false, true]) {
     for(const tier of ['gallery','detail'])assert(publicPath(`/assets/models/${tier}/car.glb`,{release}));
     assert(!publicPath('/assets/models/gallery/manifest.json',{release}));
